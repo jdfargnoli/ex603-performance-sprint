@@ -1,0 +1,2 @@
+-- Report A: EXPLAIN (ANALYZE, BUFFERS) output AFTER the fix
+-- Paste the plan below.

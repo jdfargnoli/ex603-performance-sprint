@@ -1,0 +1,2 @@
+-- Report B: fix (CREATE INDEX or query rewrite)
+-- Database: ex603_data
