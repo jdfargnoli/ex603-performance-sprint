@@ -1,10 +1,8 @@
--- Report C (bonus): EXPLAIN (ANALYZE, BUFFERS) output BEFORE the fix
--- Paste the plan below.
-Limit  (cost=0.58..3.68 rows=50 width=17) (actual time=0.030..0.106 rows=50.00 loops=1)
+Limit  (cost=0.58..3.69 rows=50 width=17) (actual time=0.035..0.092 rows=50.00 loops=1)
   Buffers: shared hit=25
-  ->  Nested Loop  (cost=0.58..1248.72 rows=20102 width=17) (actual time=0.030..0.101 rows=50.00 loops=1)
+  ->  Nested Loop  (cost=0.58..1145.30 rows=18401 width=17) (actual time=0.034..0.089 rows=50.00 loops=1)
         Buffers: shared hit=25
-        ->  Index Only Scan using idx_plays_user_recent on plays p  (cost=0.43..752.21 rows=20102 width=12) (actual time=0.021..0.031 rows=50.00 loops=1)
+        ->  Index Only Scan Backward using idx_plays_user_played on plays p  (cost=0.43..690.45 rows=18401 width=12) (actual time=0.018..0.027 rows=50.00 loops=1)
               Index Cond: (user_id = 1)
               Heap Fetches: 0
               Index Searches: 1
@@ -12,7 +10,7 @@ Limit  (cost=0.58..3.68 rows=50 width=17) (actual time=0.030..0.106 rows=50.00 l
         ->  Memoize  (cost=0.15..0.17 rows=1 width=13) (actual time=0.001..0.001 rows=1.00 loops=50)
               Cache Key: p.track_id
               Cache Mode: logical
-              Estimates: capacity=27 distinct keys=27 lookups=20102 hit percent=99.87%
+              Estimates: capacity=27 distinct keys=27 lookups=18401 hit percent=99.85%
               Hits: 30  Misses: 20  Evictions: 0  Overflows: 0  Memory Usage: 3kB
               Buffers: shared hit=21
               ->  Index Only Scan using idx_songs_id_title on songs s  (cost=0.14..0.16 rows=1 width=13) (actual time=0.001..0.001 rows=1.00 loops=20)
@@ -22,6 +20,6 @@ Limit  (cost=0.58..3.68 rows=50 width=17) (actual time=0.030..0.106 rows=50.00 l
                     Buffers: shared hit=21
 Planning:
   Buffers: shared hit=4
-Planning Time: 0.293 ms
-Execution Time: 0.139 ms
+Planning Time: 0.313 ms
+Execution Time: 0.122 ms
 
