@@ -1,2 +1,32 @@
 -- Report B: EXPLAIN (ANALYZE, BUFFERS) output BEFORE the fix
 -- Paste the plan below.
+Limit  (cost=51860.35..51860.40 rows=20 width=50) (actual time=461.709..461.808 rows=20.00 loops=1)
+  Buffers: shared hit=16504 read=6990
+  ->  Sort  (cost=51860.35..51897.86 rows=15001 width=50) (actual time=461.708..461.806 rows=20.00 loops=1)
+"        Sort Key: (round(((sum(p.play_duration_seconds))::numeric / 60.0), 1)) DESC NULLS LAST, a.account_id"
+        Sort Method: top-N heapsort  Memory: 27kB
+        Buffers: shared hit=16504 read=6990
+        ->  HashAggregate  (cost=51198.66..51461.18 rows=15001 width=50) (actual time=417.563..448.843 rows=41767.00 loops=1)
+              Group Key: a.account_id
+              Batches: 1  Memory Usage: 3353kB
+              Buffers: shared hit=16504 read=6990
+              ->  Gather  (cost=2632.27..51123.66 rows=15001 width=22) (actual time=24.499..337.463 rows=122930.00 loops=1)
+                    Workers Planned: 2
+                    Workers Launched: 2
+                    Buffers: shared hit=16504 read=6990
+                    ->  Hash Join  (cost=1632.27..48623.56 rows=6250 width=22) (actual time=23.358..317.637 rows=40976.67 loops=3)
+                          Hash Cond: (p.user_id = a.account_id)
+                          Buffers: shared hit=16504 read=6990
+                          ->  Parallel Seq Scan on plays p  (cost=0.00..46974.88 rows=6250 width=8) (actual time=0.303..256.899 rows=40976.67 loops=3)
+                                Filter: ((date(played_at) >= '2025-12-01'::date) AND (date(played_at) <= '2025-12-31'::date))
+                                Rows Removed by Filter: 959099
+                                Buffers: shared hit=14983 read=6990
+                          ->  Hash  (cost=1007.12..1007.12 rows=50012 width=18) (actual time=22.741..22.741 rows=50012.00 loops=3)
+                                Buckets: 65536  Batches: 1  Memory Usage: 2994kB
+                                Buffers: shared hit=1521
+                                ->  Seq Scan on accounts a  (cost=0.00..1007.12 rows=50012 width=18) (actual time=0.104..9.397 rows=50012.00 loops=3)
+                                      Buffers: shared hit=1521
+Planning:
+  Buffers: shared hit=17
+Planning Time: 0.475 ms
+Execution Time: 463.204 ms
