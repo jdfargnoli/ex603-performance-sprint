@@ -1,5 +1,6 @@
 -- Report B: EXPLAIN (ANALYZE, BUFFERS) output AFTER the fix
 -- Paste the plan below.
+
 Nested Loop  (cost=6422.76..6585.02 rows=20 width=58) (actual time=112.358..112.423 rows=20.00 loops=1)
   Buffers: shared hit=43 read=480
   ->  Limit  (cost=6422.47..6422.52 rows=20 width=12) (actual time=112.281..112.286 rows=20.00 loops=1)

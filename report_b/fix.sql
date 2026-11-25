@@ -1,6 +1,7 @@
 -- Report B: fix (CREATE INDEX or query rewrite)
 -- Database: ex603_data
 
+
 -- 1. Covering index: lets the query read only the index (Index-Only Scan)
 --    instead of ~21,900 scattered table pages.
 CREATE INDEX IF NOT EXISTS idx_plays_month_cover
